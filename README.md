@@ -4,7 +4,7 @@
 ### Data Analyst · SQL · Python · BigQuery · Snowflake · Tableau · Power BI · Excel · Machine Learning
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/piyushpanthi)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:piyushpanthiofficial@gmail.com✉)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:piyushpanthiofficial@gmail.com✉✉)
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PiyushPanthi07)
 
 </div>
@@ -25,7 +25,6 @@
 
 I build **end-to-end analytics systems** — from raw data extraction through cloud warehousing to live executive dashboards. My internship at Verve Advisory had me owning a full production pipeline: ingested 40M+ CRM rows into a BigQuery Medallion warehouse, wrote advanced SQL for cohort retention and LTV modeling, and delivered a Google Sheets dashboard (Apps Script + BigQuery API) that cut manual reporting by ~70%.
 
-Currently targeting **Financial Data Analyst** roles in fintech and financial services — JPMC, Amex, Barclays, Razorpay, Big 4.
 
 ---
 
