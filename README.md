@@ -23,45 +23,12 @@ Currently targeting **Financial Data Analyst** roles in fintech and financial se
 
 | Layer | Tools |
 |---|---|
-| **Languages** | Python (Pandas, NumPy) · SQL (Window Functions, CTEs, Subqueries) |
+| **Languages** | Python (Pandas, NumPy) · SQL (Window Functions, CTEs, Subqueries) · DAX |
 | **Cloud & Warehouse** | Google BigQuery · Snowflake · AWS S3 · GCP |
 | **Orchestration & ETL** | Python ETL pipelines · Stitch.io · Apps Script · DBeaver |
-| **BI & Visualization** | Tableau · Google Sheets · Power BI |
+| **BI & Visualization** | Tableau · Power BI · Google Sheets |
 | **Data Architecture** | Medallion Architecture (Bronze→Silver→Gold) · Star Schema · Data Modeling |
 | **Other** | Microsoft Excel · GitHub · PostgreSQL |
-
----
-
-## Featured Projects
-
-### 🏦 Banking Fraud & Risk Analytics Platform
-> Python · Snowflake · SQL · AWS S3 · Tableau
-
-Production-grade fraud detection system replicating pipelines used at financial institutions.
-
-- Engineered **1M-row synthetic dataset** across 6 source tables with realistic fraud signals: country mismatches, channel-region bias, AML behavioral patterns
-- Architected **Medallion data warehouse on Snowflake** (Bronze→Silver→Gold) with Star Schema and layer-by-layer data quality validation
-- Built a **5-component risk scoring model (0–100 pts)** covering velocity, amount anomaly (1.5×/2×/3× baseline), geographic mismatch, merchant risk, device risk — calibrated to realistic distribution: 60% Low / 25% Medium / 12% High / 3% Critical
-- Flagged **80K+ orphaned transactions (8%)** in Gambling, Crypto, and Offshore categories as AML/synthetic identity fraud signals with documented governance rationale
-- Delivered **5 role-specific Tableau dashboards** with 11 Gold layer analytical views, USD-normalized fraud exposure, and a `recommended_action` decision field
-
-**Scale:** 1M rows · 3-layer pipeline · 5 dashboards · 11 analytical views
-
-[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/banking-fraud-risk-analytics)
----
-
-### 📊 Sales & Customer Analytics Dashboard
-> Tableau · Data Modelling · Star Schema
-
-Executive-grade dual dashboard on a 9,994-row, $2.3M retail dataset (2020–2023).
-
-- Designed a star schema connecting 4 tables: Orders, Customers, Products, Location
-- Built YoY growth, profit margin %, and KPI flag calculated fields
-- **Key finding:** Discounted orders ran at −2.9% margin vs. +29.5% non-discounted — flagged critical pricing inefficiency for the business
-- Identified Tables sub-category as a **loss center** ($206K revenue, −$17.7K profit) despite being a top-5 revenue driver — separated volume from profitability
-- Implemented container-based layouts with cross-dashboard navigation, dynamic filters (Category, Sub-Category, Region, City), and chart-as-filter interactivity
-
-[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/Sales-Customer-Analytics-Dashboard)
 
 ---
 
@@ -102,6 +69,60 @@ Raw CRM CSVs (Sticky.io)
 
 ---
 
+## Featured Projects
+
+### 🛡️ Nexus Finance — AML Transaction Monitoring Pipeline
+> Snowflake · SQL · Tableau · Medallion Architecture · Star Schema
+
+End-to-end AML/BSA monitoring pipeline on synthetic banking data — raw transactions to investigator-ready alerts to executive dashboards.
+
+- Built a **4-layer warehouse on Snowflake** (Bronze → Silver → Gold → Audit) with a star schema: 3 fact tables, 6 dimensions, 9 KPI views; **2.7M transactions**, 22.8K accounts, 20.4K customers, 23 countries
+- Implemented **4 config-driven AML detection rules** (High-Risk Country, CTR Threshold, Structuring, Rapid Movement) — thresholds read from a config table, so changing a compliance threshold is a data update, not a code deploy
+- Automated **47 data quality checks** across every layer transition (0 FAIL, 2 documented WARN); bad records are flagged and routed to audit tables, never silently dropped
+- Generated **6,351 alerts → 335 confirmed SARs (5.27% conversion)**, 90.47% SLA compliance, 19.3 avg. days to disposition; false positive rate stabilized at **87.49%** after iterative fixes
+- **Key findings:** ~20x alert-rate spread between highest- and lowest-risk countries; new accounts were *not* riskier than tenured ones (25.9 vs. 28.0 alerts/100 accounts); high-risk customers are 7.8% of the base but generate 17.1% of alerts
+- Debugged and documented real pipeline issues: fan-out join inflation, an always-false flag in `LATERAL FLATTEN`, non-stable dedup keys causing ~4x duplication
+- Delivered **3 Tableau dashboards** — Compliance Executive Overview, Rule Performance & Tuning, Geographic & Risk Segmentation
+
+**Scale:** 2.7M rows · 4 layers · 47 DQ checks · 4 rules · 3 dashboards
+
+[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/nexus-finance)
+
+---
+
+### 🏛️ Finance — Profitability & Credit Risk Analytics
+> Power BI · DAX · Kimball Star Schema · Corporate Banking
+
+Executive 3-page Power BI decision-support dashboard on a **₹20.74B corporate lending portfolio** — 120 clients, 240 credit facilities, 4 loan products, 8 branches (FY 2025).
+
+- Modeled a **Kimball star schema** (2,880 monthly facility snapshots, 4 dimensions) with single-direction 1:* relationships
+- Authored **44 modular DAX measures** with **semi-additive snapshot logic** (Loan Book, Facility Limit) so multi-month selections never double-count balances
+- Built a reusable **Time Period Calculation Group** (Normal / MTD / QTD / R3M) replacing dozens of redundant time-intelligence measures
+- Built a **7-stage Profitability Bridge waterfall** (Interest Income ₹1.95B → Net Profit ₹479.20M) using a disconnected table + `SWITCH()` logic
+- Translated banking metrics into dashboards: **NIM 5.05%**, Cost of Funds 5.16%, Yield on Advances 9.91%, **17.99% of the book at 30+ DPD** (90+ DPD: 0.87%), 82.01% performing book
+- Pages: Executive Profitability & Risk Overview · Facility-Level Performance & Risk · Client Portfolio Summary
+
+**Scale:** 44 DAX measures · 3 dashboard pages · 120 clients · 240 facilities
+
+[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07)
+
+---
+
+### 📊 Sales & Customer Analytics Dashboard
+> Tableau · Data Modelling · Star Schema
+
+Executive-grade dual dashboard on a 9,994-row, $2.3M retail dataset (2020–2023).
+
+- Designed a star schema connecting 4 tables: Orders, Customers, Products, Location
+- Built YoY growth, profit margin %, and KPI flag calculated fields
+- **Key finding:** Discounted orders ran at −2.9% margin vs. +29.5% non-discounted — flagged critical pricing inefficiency for the business
+- Identified Tables sub-category as a **loss center** ($206K revenue, −$17.7K profit) despite being a top-5 revenue driver — separated volume from profitability
+- Implemented container-based layouts with cross-dashboard navigation, dynamic filters (Category, Sub-Category, Region, City), and chart-as-filter interactivity
+
+[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/Sales-Customer-Analytics-Dashboard)
+
+---
+
 ## Certifications
 
 - 🟣 **Deloitte Australia** — Data Analytics Job Simulation (Forage)
@@ -129,6 +150,6 @@ Madhav Institute of Technology & Science (MITS), Gwalior · CGPA: 7.7 · *2022�
 <div align="center">
 
 *Open to Data Analyst roles in Financial Services, Fintech & Consulting.*
-*Let's connect — [piyushpanthiofficial@gmail.com](mailto:piyushpanthiofficial@gmail.com)*
+*Let's connect — [piyushpanthiofficial@gmail.com✉](mailto:piyushpanthiofficial@gmail.com✉)*
 
 </div>
