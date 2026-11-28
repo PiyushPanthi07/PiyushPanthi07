@@ -9,6 +9,16 @@
 
 </div>
 
+<div align="center">
+
+![Rows Processed](https://img.shields.io/badge/Rows_Processed-2.7M+-29B5E8?style=flat-square)
+![DQ Checks](https://img.shields.io/badge/Automated_DQ_Checks-47-15803D?style=flat-square)
+![DAX Measures](https://img.shields.io/badge/DAX_Measures-44-F2C811?style=flat-square&logoColor=black)
+![Manual Reporting](https://img.shields.io/badge/Manual_Reporting-%E2%88%9270%25-EA4335?style=flat-square)
+![Dashboards](https://img.shields.io/badge/Dashboards_Built-8-E97627?style=flat-square)
+
+</div>
+
 ---
 
 ## About
@@ -20,6 +30,18 @@ Currently targeting **Financial Data Analyst** roles in fintech and financial se
 ---
 
 ## Tech Stack
+
+<p>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" />
+<img src="https://img.shields.io/badge/BigQuery-669DF6?style=for-the-badge&logo=googlebigquery&logoColor=white" />
+<img src="https://img.shields.io/badge/Snowflake-29B5E8?style=for-the-badge&logo=snowflake&logoColor=white" />
+<img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" />
+<img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" />
+<img src="https://img.shields.io/badge/AWS_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white" />
+<img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" />
+<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
+</p>
 
 | Layer | Tools |
 |---|---|
@@ -50,21 +72,20 @@ Currently targeting **Financial Data Analyst** roles in fintech and financial se
 
 ## Architecture I've Worked With
 
-```
-Raw CRM CSVs (Sticky.io)
-        │
-        ▼
-  [Bronze Layer]  ── Raw ingestion, no transformation, full row count validation
-        │
-        ▼
-  [Silver Layer]  ── Cleaned, typed, deduplicated, FK relationships enforced
-        │
-        ▼
-  [Gold Layer]    ── Fact/Dimension star schema, KPI views, cohort models
-        │
-        ▼
-  Google Sheets Dashboard (Apps Script + BigQuery API)
-  ── 20+ KPIs │ Dynamic Filters │ One-click refresh
+```mermaid
+flowchart TD
+    A["Sticky.io CRM CSVs<br/>155+ columns, 1M+ rows"] -->|Python ETL, chunked load| B
+    B["BRONZE<br/>Raw ingestion + row-count validation"] --> C
+    C["SILVER<br/>Cleaned, typed, deduplicated, FKs enforced"] --> D
+    D["GOLD<br/>Star schema, KPI views, cohort models"] -->|Apps Script + BigQuery API| E
+    E["Google Sheets Dashboard<br/>20+ KPIs, dynamic filters, one-click refresh"]
+    F["Stitch.io<br/>Marketing spend: Facebook, TikTok, Google Ads"] --> C
+    style A fill:#f1f5f9,stroke:#64748b,color:#000
+    style B fill:#d97706,stroke:#92400e,color:#fff
+    style C fill:#94a3b8,stroke:#475569,color:#000
+    style D fill:#eab308,stroke:#854d0e,color:#000
+    style E fill:#15803d,stroke:#14532d,color:#fff
+    style F fill:#f1f5f9,stroke:#64748b,color:#000
 ```
 
 ---
@@ -84,6 +105,31 @@ End-to-end AML/BSA monitoring pipeline on synthetic banking data — raw transac
 - Debugged and documented real pipeline issues: fan-out join inflation, an always-false flag in `LATERAL FLATTEN`, non-stable dedup keys causing ~4x duplication
 - Delivered **3 Tableau dashboards** — Compliance Executive Overview, Rule Performance & Tuning, Geographic & Risk Segmentation
 
+**Alert funnel (real query output):**
+
+```mermaid
+flowchart LR
+    T["2,716,211<br/>Transactions monitored"] --> A["6,351<br/>Alerts generated"] --> S["335<br/>Confirmed SARs<br/>5.27% conversion"]
+    style T fill:#29B5E8,stroke:#0369a1,color:#fff
+    style A fill:#E97627,stroke:#9a3412,color:#fff
+    style S fill:#b91c1c,stroke:#7f1d1d,color:#fff
+```
+
+```mermaid
+flowchart LR
+    B["BRONZE<br/>5 raw tables"] --> S["SILVER<br/>cleaned + flagged"] --> G["GOLD<br/>star schema + rule engine"]
+    S -.excluded records.-> AU["AUDIT<br/>47 automated checks"]
+    G -.validated by.-> AU
+    style B fill:#d97706,stroke:#92400e,color:#fff
+    style S fill:#94a3b8,stroke:#475569,color:#000
+    style G fill:#eab308,stroke:#854d0e,color:#000
+    style AU fill:#15803d,stroke:#14532d,color:#fff
+```
+
+<!-- Add screenshots after saving them in the repo, e.g.:
+![Compliance Executive Overview](https://raw.githubusercontent.com/PiyushPanthi07/nexus-finance/main/dashboards/screenshots/compliance_executive_overview.png)
+-->
+
 **Scale:** 2.7M rows · 4 layers · 47 DQ checks · 4 rules · 3 dashboards
 
 [![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/nexus-finance)
@@ -101,6 +147,30 @@ Executive 3-page Power BI decision-support dashboard on a **₹20.74B corporate 
 - Built a **7-stage Profitability Bridge waterfall** (Interest Income ₹1.95B → Net Profit ₹479.20M) using a disconnected table + `SWITCH()` logic
 - Translated banking metrics into dashboards: **NIM 5.05%**, Cost of Funds 5.16%, Yield on Advances 9.91%, **17.99% of the book at 30+ DPD** (90+ DPD: 0.87%), 82.01% performing book
 - Pages: Executive Profitability & Risk Overview · Facility-Level Performance & Risk · Client Portfolio Summary
+
+**Star schema:**
+
+```mermaid
+erDiagram
+    Dim_Date ||--o{ Fact_Banking_Monthly : DateKey
+    Dim_Client ||--o{ Fact_Banking_Monthly : ClientKey
+    Dim_Product ||--o{ Fact_Banking_Monthly : ProductKey
+    Dim_Branch ||--o{ Fact_Banking_Monthly : BranchKey
+```
+
+**FY 2025 portfolio snapshot:**
+
+| Metric | Value |
+|---|---|
+| Loan Book (Dec) | ₹20.74B |
+| Net Profit | ₹479.20M (44.21% NPM) |
+| NIM / CoF / YoA | 5.05% / 5.16% / 9.91% |
+| Performing book (DPD = 0) | 82.01% |
+| 30+ DPD exposure | 17.99% |
+
+<!-- Add dashboard screenshots after saving them in the repo, e.g.:
+![Profitability Overview](https://raw.githubusercontent.com/PiyushPanthi07/<repo-name>/main/assets/Finance%20Dashboard-%201.Profitability.PNG)
+-->
 
 **Scale:** 44 DAX measures · 3 dashboard pages · 120 clients · 240 facilities
 
@@ -120,6 +190,17 @@ Executive-grade dual dashboard on a 9,994-row, $2.3M retail dataset (2020–2023
 - Implemented container-based layouts with cross-dashboard navigation, dynamic filters (Category, Sub-Category, Region, City), and chart-as-filter interactivity
 
 [![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/Sales-Customer-Analytics-Dashboard)
+
+---
+
+## GitHub Stats
+
+<div align="center">
+
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=PiyushPanthi07&show_icons=true&hide_border=true&theme=default)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=PiyushPanthi07&layout=compact&hide_border=true&theme=default)
+
+</div>
 
 ---
 
