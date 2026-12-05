@@ -70,23 +70,7 @@ Currently targeting **Financial Data Analyst** roles in fintech and financial se
 
 ---
 
-## Architecture I've Worked With
-
-```mermaid
-flowchart TD
-    A["Sticky.io CRM CSVs<br/>155+ columns, 1M+ rows"] -->|Python ETL, chunked load| B
-    B["BRONZE<br/>Raw ingestion + row-count validation"] --> C
-    C["SILVER<br/>Cleaned, typed, deduplicated, FKs enforced"] --> D
-    D["GOLD<br/>Star schema, KPI views, cohort models"] -->|Apps Script + BigQuery API| E
-    E["Google Sheets Dashboard<br/>20+ KPIs, dynamic filters, one-click refresh"]
-    F["Stitch.io<br/>Marketing spend: Facebook, TikTok, Google Ads"] --> C
-    style A fill:#f1f5f9,stroke:#64748b,color:#000
-    style B fill:#d97706,stroke:#92400e,color:#fff
-    style C fill:#94a3b8,stroke:#475569,color:#000
-    style D fill:#eab308,stroke:#854d0e,color:#000
-    style E fill:#15803d,stroke:#14532d,color:#fff
-    style F fill:#f1f5f9,stroke:#64748b,color:#000
-```
+#
 
 ---
 
@@ -105,30 +89,7 @@ End-to-end AML/BSA monitoring pipeline on synthetic banking data — raw transac
 - Debugged and documented real pipeline issues: fan-out join inflation, an always-false flag in `LATERAL FLATTEN`, non-stable dedup keys causing ~4x duplication
 - Delivered **3 Tableau dashboards** — Compliance Executive Overview, Rule Performance & Tuning, Geographic & Risk Segmentation
 
-**Alert funnel (real query output):**
 
-```mermaid
-flowchart LR
-    T["2,716,211<br/>Transactions monitored"] --> A["6,351<br/>Alerts generated"] --> S["335<br/>Confirmed SARs<br/>5.27% conversion"]
-    style T fill:#29B5E8,stroke:#0369a1,color:#fff
-    style A fill:#E97627,stroke:#9a3412,color:#fff
-    style S fill:#b91c1c,stroke:#7f1d1d,color:#fff
-```
-
-```mermaid
-flowchart LR
-    B["BRONZE<br/>5 raw tables"] --> S["SILVER<br/>cleaned + flagged"] --> G["GOLD<br/>star schema + rule engine"]
-    S -.excluded records.-> AU["AUDIT<br/>47 automated checks"]
-    G -.validated by.-> AU
-    style B fill:#d97706,stroke:#92400e,color:#fff
-    style S fill:#94a3b8,stroke:#475569,color:#000
-    style G fill:#eab308,stroke:#854d0e,color:#000
-    style AU fill:#15803d,stroke:#14532d,color:#fff
-```
-
-<!-- Add screenshots after saving them in the repo, e.g.:
-![Compliance Executive Overview](https://raw.githubusercontent.com/PiyushPanthi07/nexus-finance/main/dashboards/screenshots/compliance_executive_overview.png)
--->
 
 **Scale:** 2.7M rows · 4 layers · 47 DQ checks · 4 rules · 3 dashboards
 
