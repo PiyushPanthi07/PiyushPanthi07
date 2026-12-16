@@ -4,7 +4,7 @@
 ### Data Analyst · SQL · Python · BigQuery · Snowflake · Tableau · Power BI · Excel · Machine Learning
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/piyushpanthi)
-[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:piyushpanthiofficial@gmail.com✉)
+[![Gmail](https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:piyushpanthiofficial@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PiyushPanthi07)
 
 </div>
@@ -70,10 +70,6 @@ Currently targeting **Financial Data Analyst** roles in fintech and financial se
 
 ---
 
-#
-
----
-
 ## Featured Projects
 
 ### 🛡️ Nexus Finance — AML Transaction Monitoring Pipeline
@@ -93,7 +89,7 @@ End-to-end AML/BSA monitoring pipeline on synthetic banking data — raw transac
 
 **Scale:** 2.7M rows · 4 layers · 47 DQ checks · 4 rules · 3 dashboards
 
-[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/nexus-finance)
+[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/Nexus-Finance-AML-Transaction-Monitoring)
 
 ---
 
@@ -129,13 +125,11 @@ erDiagram
 | Performing book (DPD = 0) | 82.01% |
 | 30+ DPD exposure | 17.99% |
 
-<!-- Add dashboard screenshots after saving them in the repo, e.g.:
-![Profitability Overview](https://raw.githubusercontent.com/PiyushPanthi07/<repo-name>/main/assets/Finance%20Dashboard-%201.Profitability.PNG)
--->
+![Profitability Overview](https://raw.githubusercontent.com/PiyushPanthi07/Finance-Profitability-Credit-Risk-Analytics-Power-BI-/main/assets/Finance%20Dashboard-%201.Profitability.PNG)
 
 **Scale:** 44 DAX measures · 3 dashboard pages · 120 clients · 240 facilities
 
-[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07)
+[![View Project](https://img.shields.io/badge/View_on_GitHub-181717?style=flat-square&logo=github)](https://github.com/PiyushPanthi07/Finance-Profitability-Credit-Risk-Analytics-Power-BI-)
 
 ---
 
@@ -192,6 +186,6 @@ Madhav Institute of Technology & Science (MITS), Gwalior · CGPA: 7.7 · *2022�
 <div align="center">
 
 *Open to Data Analyst roles in Financial Services, Fintech & Consulting.*
-*Let's connect — [piyushpanthiofficial@gmail.com✉✉✉](mailto:piyushpanthiofficial@gmail.com✉✉✉)*
+*Let's connect — [piyushpanthiofficial@gmail.com](mailto:piyushpanthiofficial@gmail.com)*
 
 </div>
