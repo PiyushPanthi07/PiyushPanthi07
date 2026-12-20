@@ -26,8 +26,6 @@
 
 ## `src.intro`
 
-<img align="right" width="190" src="https://raw.githubusercontent.com/PiyushPanthi07/piyushpanthi07.github.io/main/assets/img/avatar-face.webp" alt="Piyush Panthi" />
-
 I'm a **data analyst and transitioning analytics engineer**. I connect the dots between raw data and business decisions.
 
 I integrate data from multiple sources, build pipelines, transform and model data, validate every warehouse layer, and turn business logic into dashboards people act on. Everything is engineered end to end, tested at every step, and documented for the people who rely on it.
@@ -37,8 +35,6 @@ I integrate data from multiple sources, build pipelines, transform and model dat
 - 🎓 **B.Tech, AI & Robotics**, MITS Gwalior (2026 · CGPA 7.8)
 - 📄 **2 papers** published with **Springer Nature**
 - 🎯 Focus: **financial-services analytics**, including AML, credit risk, payments and profitability
-
-<br clear="right"/>
 
 <div align="center">
 
@@ -66,6 +62,10 @@ I work the way senior data teams now do, with AI as part of the system and not a
 ## `dim.skills`
 
 <div align="center">
+
+<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=py,postgres,gcp,aws,git,github,figma&theme=dark&perline=7" alt="Skill icons" /></a>
+
+<br/><br/>
 
 **Languages & data**<br/>
 <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" />
@@ -244,10 +244,28 @@ Looking for a data analyst or analytics engineer who builds the pipes, speaks th
 <a href="https://www.linkedin.com/in/piyushpanthi"><img src="https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
 <a href="mailto:piyushpanthiofficial@gmail.com"><img src="https://img.shields.io/badge/piyushpanthiofficial@gmail.com-D97757?style=for-the-badge&logo=gmail&logoColor=white" /></a>
 
-<br/><br/>
+</div>
 
-<img src="https://github-readme-stats.vercel.app/api?username=PiyushPanthi07&show_icons=true&hide_border=true&bg_color=121212&title_color=D97757&icon_color=22A35A&text_color=F2EEE6" height="165" alt="GitHub stats" />
+---
+
+## `monitor.github`
+
+<div align="center">
+
+<img src="https://github-readme-stats.vercel.app/api?username=PiyushPanthi07&show_icons=true&hide_border=true&bg_color=121212&title_color=D97757&icon_color=22A35A&text_color=F2EEE6&ring_color=D97757" height="165" alt="GitHub stats" />
 <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=PiyushPanthi07&layout=compact&hide_border=true&bg_color=121212&title_color=D97757&text_color=F2EEE6" height="165" alt="Top languages" />
+
+<img src="https://streak-stats.demolab.com?user=PiyushPanthi07&hide_border=true&background=121212&ring=D97757&fire=D97757&currStreakLabel=D97757&sideLabels=F2EEE6&currStreakNum=F2EEE6&sideNums=F2EEE6&dates=9E9A93&stroke=2B2B2B" alt="GitHub streak" />
+
+<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=PiyushPanthi07&bg_color=121212&color=F2EEE6&line=D97757&point=22A35A&area=true&area_color=D97757&hide_border=true&custom_title=Contribution%20pipeline" alt="Contribution graph" />
+
+<img src="https://github-profile-trophy.vercel.app/?username=PiyushPanthi07&theme=darkhub&no-frame=true&no-bg=true&margin-w=8&column=6" alt="Trophies" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PiyushPanthi07/PiyushPanthi07/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PiyushPanthi07/PiyushPanthi07/output/snake.svg" />
+  <img alt="Contribution snake" src="https://raw.githubusercontent.com/PiyushPanthi07/PiyushPanthi07/output/snake.svg" />
+</picture>
 
 </div>
 
